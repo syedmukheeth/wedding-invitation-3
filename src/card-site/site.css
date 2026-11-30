@@ -1,0 +1,119 @@
+/* Design 3 card: palette, the olive ribbon and wax seal, the verse, the order of service. */
+.card-root {
+  /* The table: Goan night, deep cobalt. */
+  --table: #0f1a2e;
+  --table-bg: radial-gradient(120% 80% at 50% 0%, #1b2c4b, #0f1a2e 62%);
+  --on-table: #dde4ef;
+  --on-table-soft: #9aa8c0;
+  --on-table-strong: #f7f9fc;
+  --table-accent: #b8c9ea;
+  /* The card: white cotton paper, printed in cobalt and navy, champagne rules. */
+  --paper: #fbfaf6;
+  --paper-2: #f1efe8;
+  --accent: #1f4fa0;
+  --ink: #13213a;
+  --ink-2: #4a5873;
+  --ink-elder: #24314b;
+  --rule: #a08a5a;
+  --field: #ffffff;
+  --fold: rgb(15 26 46 / 0.25);
+  /* The envelope: ivory, navy ink. */
+  --env: #efe8d8;
+  --env-dark: #e3d9c4;
+  --env-line: rgb(31 79 160 / 0.35);
+  --on-env: #13213a;
+  --on-env-soft: #4a5873;
+  --card-font: var(--font-playfair), Georgia, serif;
+  --card-local: var(--font-playfair), serif;
+  --card-hand: var(--font-pinyon), cursive;
+}
+.card-root .ev-title {
+  font-family: var(--font-playfair), serif;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card-root .addr-name {
+  font-size: clamp(30px, 9vw, 40px);
+  color: var(--on-env);
+}
+.card-root .addr-to {
+  font-family: var(--font-playfair), serif;
+  font-size: 14px;
+}
+.card-root .ev-hint {
+  color: var(--on-table-soft);
+}
+
+/* Olive ribbon from the top edge down to the flap, with the wax seal where the flap meets it. */
+.ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 56%;
+  left: calc(50% - 7px);
+  z-index: 3;
+  width: 14px;
+  background: linear-gradient(90deg, #5f6b3a, #76844a 50%, #5f6b3a);
+  box-shadow: 0 0 3px rgb(0 0 0 / 0.25);
+  transition:
+    transform 0.55s ease-in,
+    opacity 0.55s ease-in;
+}
+.wax {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  z-index: 4;
+  width: 86px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.5s ease-in,
+    opacity 0.5s ease-in;
+}
+.ev-front {
+  top: 54%;
+}
+[data-stage="opening"] .ribbon {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+[data-stage="opening"] .wax {
+  transform: translate(-50%, -50%) scale(0.6) rotate(-20deg);
+  opacity: 0;
+}
+
+.pk-verse {
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.steps {
+  display: grid;
+  gap: 0.9em;
+  margin-top: 1em;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.8em 1fr;
+}
+.steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-size: 1.2em;
+  color: var(--rule);
+}
+.step-title {
+  color: var(--accent);
+  font-size: 1.1em;
+}
+.step-text {
+  font-size: 0.92em;
+  line-height: 1.55;
+  color: var(--ink-2);
+}

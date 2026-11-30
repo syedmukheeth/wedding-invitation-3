@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Playfair_Display } from "next/font/google";
+import { Geist, Pinyon_Script, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+// Handwriting, only for the envelope address.
+const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-pinyon", display: "swap" });
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -25,11 +27,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${geist.variable} scroll-locked`}>
+    <html lang="en" className={`${playfair.variable} ${geist.variable} ${pinyon.variable} scroll-locked`}>
       <body>
         {children}
         <noscript>
-          <style>{".gate{display:none!important}html.scroll-locked,html.scroll-locked body{overflow:auto!important}"}</style>
+          <style>{".ev-stage{display:none!important}"}</style>
         </noscript>
       </body>
     </html>
