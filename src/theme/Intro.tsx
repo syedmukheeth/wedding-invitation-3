@@ -30,6 +30,8 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
   preload("/photos/paper.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
   preload("/photos/seal.webp", { as: "image", type: "image/webp", fetchPriority: "high" });
 
+  // contextSafe only wraps the handler; the refs are read when the gate is opened, not during render.
+  // eslint-disable-next-line react-hooks/refs
   const open = contextSafe(() => {
     const el = root.current;
     if (!el || opening.current) return;
@@ -68,7 +70,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
   return (
     <div ref={root} className="gate fixed inset-0 z-[60] overflow-hidden" style={{ touchAction: "none" }}>
       <div className="gate-bg absolute inset-0" aria-hidden />
-      <button type="button" onClick={open} className="absolute inset-0 grid place-items-center px-6" aria-label={`${t("openInvite")}: ${names}`}>
+      <button type="button" onClick={open} className="gate-hit absolute inset-0 grid place-items-center px-6" aria-label={`${t("openInvite")}: ${names}`}>
         <span className="envelope relative block w-[min(88vw,520px)]" style={{ aspectRatio: "1.42", perspective: "1200px" }}>
           <span className="env-back paper absolute inset-0 block" />
           <span className="letter paper-letter absolute inset-x-[5%] bottom-[6%] top-[6%] grid place-items-center px-6 text-center">

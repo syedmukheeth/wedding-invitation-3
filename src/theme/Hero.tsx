@@ -17,6 +17,8 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const [zone, setZone] = useState<string | null>(null);
 
   useEffect(() => {
+    // Client only: depends on the browser calendar and clock, so it is set after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setZone(guestZone(w.timeZone));
   }, [w.timeZone]);
 

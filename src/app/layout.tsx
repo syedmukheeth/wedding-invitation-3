@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Pinyon_Script, Playfair_Display } from "next/font/google";
+import { Geist, Hanken_Grotesk, Newsreader, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
-// The family's hand: a formal script, as on Goan church cards.
-const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-pinyon", display: "swap" });
+// The studio band (same on every design and the showcase).
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -28,12 +29,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${geist.variable} ${pinyon.variable} scroll-locked`}>
+    <html lang="en" className={`${playfair.variable} ${geist.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
       <body>
         {children}
-        <noscript>
-          <style>{".cue,.write{animation:none!important}"}</style>
-        </noscript>
       </body>
     </html>
   );

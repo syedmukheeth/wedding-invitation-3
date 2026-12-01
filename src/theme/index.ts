@@ -7,14 +7,13 @@
  * Imagery: real church of Our Lady of the Immaculate Conception, real paper, real wax seal. No couple photos.
  */
 import type { ThemeOverrides } from "@/engine/components/overrides";
-import { Events } from "./Events";
 import { Hero } from "./Hero";
 
 export { Intro } from "./Intro";
 export { SignatureScene } from "./SignatureScene";
 export { ArchFrame, Divider, EventIcon, InfoIcon, Mandala } from "./ornaments";
 
-export const overrides: ThemeOverrides = { Hero, Events };
+export const overrides: ThemeOverrides = { Hero };
 
 export const theme = {
   name: "Coastal Editorial",

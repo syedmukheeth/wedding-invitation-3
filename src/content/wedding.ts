@@ -23,6 +23,8 @@ export const wedding: WeddingConfig = {
     hashtag: "#JoelAndSaraInGoa",
   },
 
+  preludeClip: { src: "/clips/church-lights.mp4", poster: "/clips/church-lights.webp", focus: "50% 50%" },
+  prelude: { line: { en: "Love is patient, love is kind. It always protects, always trusts, always hopes." }, sub: { en: "1 Corinthians 13" } },
   heroImage: {
     src: "/photos/church.webp",
     alt: { en: "Our Lady of the Immaculate Conception, Panjim" },
@@ -52,12 +54,7 @@ export const wedding: WeddingConfig = {
   ],
 
   portraits: [],
-  milestones: [
-    { year: "2016", text: { en: "Met at a Goan youth retreat in Mississauga." } },
-    { year: "2020", text: { en: "Cooked the same Goan recipes together over video calls all year." } },
-    { year: "2025", text: { en: "Joel proposed on Miramar beach on Christmas Eve." } },
-    { year: "{wedding}", text: { en: "We come home to Goa to get married." } },
-  ],
+  milestones: [],
 
   events: [
     {
@@ -69,6 +66,9 @@ export const wedding: WeddingConfig = {
       venue: { name: { en: "The Fernandes home" }, address: { en: "Fontainhas, Panjim" }, mapsUrl: MAPS("Fontainhas Panjim Goa") },
       dressCode: { en: "Whites you do not mind getting wet" },
       icon: "haldi",
+      what: { en: "On the eve of the wedding, family anoint the bride with coconut milk and oil while the women sing old Konkani ovi. It is messy, loud, and the most Goan hour of the whole wedding." },
+      yourPart: { en: "Wear white you don’t mind getting wet. Join the singing; the words come easily by the third verse." },
+      clip: { src: "/clips/flowers.mp4", poster: "/clips/flowers.webp", focus: "50% 50%" },
       note: { en: "The traditional coconut-milk blessing. Family and close friends." },
     },
     {
@@ -84,6 +84,17 @@ export const wedding: WeddingConfig = {
       },
       dressCode: { en: "Formal, shoulders covered in church" },
       icon: "church",
+      what: { en: "A Nuptial Mass at the white church above Panjim. The bride walks in with her father, the couple make their vows and exchange rings, receive the nuptial blessing and sign the register." },
+      yourPart: { en: "Please be seated by 3:15 PM; the doors close when the bride arrives. Shoulders covered inside the church, and phones away during the vows." },
+      clip: { src: "/clips/altar.mp4", poster: "/clips/altar.webp", focus: "50% 50%" },
+      signature: true,
+      steps: [
+        { name: { en: "The entrance" }, time: "15:30", what: { en: "The bride walks up the aisle with her father." } },
+        { name: { en: "The readings" }, what: { en: "Family read from scripture, including 1 Corinthians 13." } },
+        { name: { en: "Vows and rings" }, what: { en: "The couple make their promises before God and exchange rings." } },
+        { name: { en: "Nuptial blessing" }, what: { en: "The priest blesses the marriage." } },
+        { name: { en: "Signing the register" }, what: { en: "The couple sign with two witnesses, then walk out married." } },
+      ],
     },
     {
       id: "reception",
@@ -94,6 +105,14 @@ export const wedding: WeddingConfig = {
       venue: { name: { en: "Sea Breeze Lawns" }, address: { en: "Candolim, North Goa" }, mapsUrl: MAPS("Candolim Beach Goa") },
       dressCode: { en: "Beach formal, flat shoes for the lawn" },
       icon: "reception",
+      what: { en: "Dinner on the lawns by the sea, the couple’s first dance, the cake, and the Saúde: the toast to the couple, sung and raised with port wine. Then the brass band takes over." },
+      yourPart: { en: "Raise your glass when the Saúde is called, and keep flat shoes on for the band." },
+      clip: { src: "/clips/toast.mp4", poster: "/clips/toast.webp", focus: "50% 50%" },
+      steps: [
+        { name: { en: "Grand entry" }, time: "19:30", what: { en: "The couple arrive to the brass band." } },
+        { name: { en: "The Saúde" }, time: "20:30", what: { en: "The toast to the couple, with the toast song." } },
+        { name: { en: "First dance and cake" }, time: "21:00", what: { en: "Then the floor is open to everyone." } },
+      ],
       note: { en: "Dinner, a first dance and a long night of Goan music." },
     },
     {
@@ -105,6 +124,9 @@ export const wedding: WeddingConfig = {
       venue: { name: { en: "A courtyard café in Fontainhas" }, address: { en: "Fontainhas, Panjim" }, mapsUrl: MAPS("Fontainhas Panjim") },
       dressCode: { en: "Easy linen" },
       icon: "brunch",
+      what: { en: "A slow Sunday with both families in a Fontainhas courtyard: pão, sorpotel, coffee and last night’s stories." },
+      yourPart: { en: "Come as you are. Nothing to plan." },
+      clip: { src: "/clips/goa-sea.mp4", poster: "/clips/goa-sea.webp", focus: "50% 50%" },
     },
   ],
 
