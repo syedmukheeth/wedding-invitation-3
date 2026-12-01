@@ -182,6 +182,8 @@ function Title({ e, day }: { e: ResolvedEvent; day: number }) {
   const d = dateParts(e.date, lang);
   const other = languages.find((l) => l !== lang);
   const otherName = other ? e.name[other] : undefined;
+  // Long names (Pellikuthuru, Holy Matrimony) step down so one word never runs off a phone.
+  const long = Math.max(...pick(e.name).split(" ").map((w) => w.length)) > 9;
   return (
     <>
       <p className="text-[15px] text-ink-2">
@@ -189,7 +191,7 @@ function Title({ e, day }: { e: ResolvedEvent; day: number }) {
         <span className="mx-2 opacity-50">/</span>
         {d.weekday}, {d.day} {d.month}
       </p>
-      <h3 id={`fn-${e.id}-title`} className="display mt-2 text-[clamp(60px,18vw,172px)] leading-[0.95] text-ink">
+      <h3 id={`fn-${e.id}-title`} className={`display mt-2 leading-[0.95] text-ink ${long ? "text-[clamp(44px,13.5vw,150px)]" : "text-[clamp(60px,18vw,172px)]"}`}>
         <span className="block overflow-hidden pb-[0.1em]">
           <span className="title-line block">{pick(e.name)}</span>
         </span>
