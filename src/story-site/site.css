@@ -1,0 +1,238 @@
+/* Design 3 story: Goan coast at dusk, terracotta coral, whitewashed paper with azulejo blue; Playfair / Geist / Pinyon. */
+.invite {
+  --s-bg: #0f2436;
+  --s-dark-bg: radial-gradient(120% 80% at 50% 20%, #1a3a55, #0f2436 65%);
+  --s-opening-bg: radial-gradient(110% 70% at 50% 40%, #1d4060, #0a1a28 70%);
+  --s-ink: #f4efe4;
+  --s-ink-2: #c9cfd6;
+  --s-accent: #e07a5f;
+  --s-accent-2: #f2a68f;
+  --s-on-accent: #10202f;
+  --s-paper: #f6f3ec;
+  --s-paper-ink: #13213a;
+  --s-paper-ink-2: #4a5872;
+  --s-paper-accent: #1f4fa0;
+  --s-grade: linear-gradient(rgb(20 50 80 / 0.12), rgb(20 50 80 / 0.12));
+  --s-display: var(--font-playfair), Georgia, serif;
+  --s-caps: var(--font-geist), system-ui, sans-serif;
+  --s-local: var(--font-geist), system-ui, sans-serif;
+  --s-hand: var(--font-pinyon), cursive;
+}
+/* Pinyon is a fine script: set it larger than a casual hand. */
+.invite .hand-xl {
+  font-size: clamp(40px, 11.5vw, 60px);
+}
+.invite .hand-l {
+  font-size: clamp(26px, 7vw, 34px);
+}
+.invite .hand-m {
+  font-size: 32px;
+}
+.verse {
+  font-family: var(--font-playfair), serif;
+  font-style: italic;
+  font-size: 16px;
+}
+/* Aged paper for the elder's words and the album. */
+.invite .tone-paper {
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fbf9f4, transparent 70%),
+    radial-gradient(90% 60% at 50% 100%, #e9e4d8, transparent 70%),
+    #f6f3ec;
+}
+
+/* ---------- The envelope ---------- */
+.reveal {
+  --ew: min(78vw, 330px);
+}
+.env {
+  position: relative;
+  width: var(--ew);
+  aspect-ratio: 5 / 7;
+  perspective: 1400px;
+  background: linear-gradient(160deg, #ece5d6, #ddd4c1);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  animation: rise 1s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.env-card {
+  position: absolute;
+  inset: 5% 6% 8%;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding-top: 12%;
+  border-radius: 4px;
+  background: linear-gradient(#fbf4e4, #f1e5cb);
+  box-shadow: 0 0 0 1px rgb(150 110 40 / 0.35) inset;
+  transform: translateY(calc(max(0, var(--p) - 0.45) * -95%));
+}
+.env-card-om {
+  font-family: var(--font-geist), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #1f4fa0;
+}
+.env-card-names {
+  font-family: var(--font-playfair), serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 600;
+  color: #13213a;
+}
+.env-body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 2px;
+  padding: 0 10% 15%;
+  border-radius: 6px;
+  background:
+    linear-gradient(transparent 0 70%, rgb(0 0 0 / 0.12)),
+    repeating-linear-gradient(115deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(170deg, #f7f2e7, #ebe3d2);
+  clip-path: polygon(0 0, 50% 30%, 100% 0, 100% 100%, 0 100%);
+  text-align: center;
+}
+.env-to {
+  font-family: var(--s-hand);
+  font-size: 17px;
+  color: #5c697f;
+}
+.env-name {
+  font-family: var(--s-hand);
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1.2;
+  color: #13213a;
+  text-wrap: balance;
+}
+.env-lid {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 52%;
+  transform-origin: top;
+  transform: rotateX(calc(var(--p) * 178deg));
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, #faf6ee, #efe8d9);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.16));
+}
+.reveal[data-past] .env-lid {
+  z-index: 0;
+}
+/* Haldi ring and kumkum dot, pressed on the flap's point. */
+/* The wax seal sits whole on the flap's point (outside its triangle) and lifts away as the ribbon comes off. */
+.tilak {
+  position: absolute;
+  top: calc(52% - 44px);
+  left: 50%;
+  z-index: 5;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.35));
+  opacity: calc(1 - var(--p) * 3);
+  transform: translateY(calc(var(--p) * -30px)) rotate(calc(var(--p) * -25deg));
+}
+/* Mauli: red and yellow twisted cotton, tied around the envelope. The guest pulls it off. */
+.mauli {
+  position: absolute;
+  top: 58%;
+  left: -2%;
+  z-index: 4;
+  width: 104%;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(#8fa58a, #6f8a6b 45%, #5d7859 55%, #7e977a);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
+  transform: translateX(calc(var(--p) * 130%));
+  opacity: calc(1 - max(0, var(--p) - 0.6) * 2.5);
+}
+.reveal-handle {
+  top: calc(var(--ew) * 1.4 * 0.58 - 22px);
+  left: calc(50% - var(--ew) / 2 - 30px + var(--p) * 200px);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.reveal-handle:focus-visible {
+  outline: 2px solid var(--s-accent);
+}
+.tassel {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #a9bda4, #5d7859 70%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+  animation: tug 1.6s 1.6s ease-in-out 2 both;
+}
+.tassel i {
+  position: absolute;
+  top: 14px;
+  left: 7px;
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(#6f8a6b, #a9bda4);
+  transform-origin: top;
+}
+.tassel i:nth-child(1) {
+  transform: rotate(18deg);
+}
+.tassel i:nth-child(3) {
+  transform: rotate(-18deg);
+}
+/* Two small tugs to show where to pull, then it rests. */
+@keyframes tug {
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+/* ---------- Marigold welcome, once ---------- */
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 14px;
+  height: 11px;
+  border-radius: 60% 40% 60% 40%;
+  background: #fbfaf6;
+  box-shadow: inset -1px -1px 2px rgb(0 0 0 / 0.12);
+  animation: petal-fall 2.6s cubic-bezier(0.35, 0, 0.75, 0.6) both;
+}
+.petal.t1 {
+  background: #f3ede2;
+}
+.petal.t2 {
+  background: #f8d9cf;
+  width: 11px;
+  height: 9px;
+}
+@keyframes petal-fall {
+  to {
+    transform: translate(var(--drift), 105svh) rotate(var(--spin));
+    opacity: 0.2;
+  }
+}
+
+.tilak img {
+  width: 100%;
+  height: 100%;
+}
