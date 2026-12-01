@@ -75,20 +75,20 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
           <span className="env-back paper absolute inset-0 block" />
           <span className="letter paper-letter absolute inset-x-[5%] bottom-[6%] top-[6%] grid place-items-center px-6 text-center">
             <span className="letter-text block">
-              <span className="block pb-1 font-display text-[clamp(30px,8vw,44px)] italic leading-[1.1] text-ink">{names}</span>
+              <span className="block pb-1 font-display text-[clamp(32px,8.5vw,48px)] leading-[1] text-gold">{names}</span>
               <span className="mt-1 block text-[13px] text-ink-2">
                 {formatDate(w.weddingDate, lang)}, {pick(w.city)}
               </span>
             </span>
           </span>
           <span className="env-front paper-front absolute inset-0 block">
-            <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
-              <path d="M0 100 L50 60 L100 100 M0 0 L42 46 M100 0 L58 46" fill="none" stroke="#13213a" strokeOpacity="0.12" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <svg className="absolute inset-0 h-full w-full text-ink" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+              <path d="M0 100 L50 60 L100 100 M0 0 L42 46 M100 0 L58 46" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             </svg>
           </span>
           <span className="env-flap paper-flap absolute inset-x-0 top-0 block h-[52%]" />
           <span className="env-address absolute inset-x-0 bottom-[7%] block text-center">
-            <span className="block font-display text-[clamp(17px,4.6vw,22px)] italic text-ink">{guestLine}</span>
+            <span className="block font-display text-[clamp(18px,4.8vw,23px)] text-ink">{guestLine}</span>
             <span className="mt-0.5 block text-[12px] text-ink-2">{lang === "en" ? `with love from ${names}` : names}</span>
           </span>
           <span className="seal absolute left-1/2 top-[52%] block aspect-square w-[21%] -translate-x-1/2 -translate-y-1/2">

@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Hanken_Grotesk, Newsreader, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Hanken_Grotesk, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair", display: "swap" });
+// Display: variable weight plus the width axis, so titles can sit slightly condensed.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 // The studio band (same on every design and the showcase).
@@ -23,13 +24,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f4fa0",
+  themeColor: "#2446c4",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${geist.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
+    <html lang="en" className={`${bricolage.variable} ${geist.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
       <body>
         {children}
       </body>

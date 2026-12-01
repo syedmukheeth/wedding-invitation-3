@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { EventIconName, InfoIconName } from "@/engine/types";
 
-/** Round chapel arch in a 0 to 100 box. Same outline as the --arch-mask in globals.css. */
-export const ARCH_D = "M0 100 L0 36 C0 16 22 0 50 0 C78 0 100 16 100 36 L100 100 Z";
+/** Round topped church window in a 0 to 100 box. Same outline as the --arch-mask in globals.css. */
+export const ARCH_D = "M0 100 L0 40 A50 40 0 0 1 100 40 L100 100 Z";
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -34,7 +34,7 @@ export function Divider({ className }: Svg) {
 export function AzulejoTile({ className }: Svg) {
   return (
     <svg className={className} viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <rect width="100" height="100" fill="#fbfcfe" />
+      <rect width="100" height="100" fill="#ffffff" />
       <g fill="none" stroke="currentColor" strokeWidth="2">
         <circle cx="50" cy="50" r="17" />
         <path d="M0 18A18 18 0 0 0 18 0M82 0A18 18 0 0 0 100 18M100 82A18 18 0 0 0 82 100M18 100A18 18 0 0 0 0 82" />

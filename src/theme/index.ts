@@ -1,9 +1,9 @@
 /**
  * Theme contract. Every site's src/theme must export these names.
  *
- * Design 3, Coastal Editorial (Goa): porcelain white, deep navy ink, ONE cobalt accent (azulejo).
- * Type: Playfair Display (headings), Geist (text). No gradient text anywhere.
- * Shapes: imagery uses the round chapel arch; buttons and chips are pills; containers and inputs are 16px.
+ * Design 3, Coastal Editorial (Goa): lime wash white, deep cobalt ink, ONE azulejo cobalt accent.
+ * Type: Bricolage Grotesque (heavy, slightly condensed titles), Geist (text). No gradient text anywhere.
+ * Shapes: imagery uses the round topped church window; buttons and chips are pills; containers and inputs are 16px.
  * Imagery: real church of Our Lady of the Immaculate Conception, real paper, real wax seal. No couple photos.
  */
 import type { ThemeOverrides } from "@/engine/components/overrides";
@@ -17,6 +17,6 @@ export const overrides: ThemeOverrides = { Hero };
 
 export const theme = {
   name: "Coastal Editorial",
-  /** Frangipani and white petals. */
-  petalColors: ["#ffffff", "#fdf3e3", "#f6e2c4", "#dfe8f6", "#f3d7d2"],
+  /** White frangipani and azulejo blues. */
+  petalColors: ["#ffffff", "#ffffff", "#dce5f7", "#9fb3ec", "#2446c4", "#c9d6f4"],
 } as const;

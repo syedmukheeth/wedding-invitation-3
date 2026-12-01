@@ -72,8 +72,8 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
   return (
     <section ref={root} className="relative" aria-labelledby="trip-title">
       <div className="trip-pin trip relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
-        <p className="text-[15px] tracking-[0.04em] text-white/70">The journey home</p>
-        <h2 id="trip-title" className="mt-2 pb-1 font-display text-[clamp(36px,9vw,58px)] italic leading-[1.1] text-white">
+        <p className="text-[15px] text-white/80">The journey home</p>
+        <h2 id="trip-title" className="mt-2 pb-1 font-display text-[clamp(40px,10vw,68px)] leading-[0.98] text-white">
           From Toronto to Goa
         </h2>
 
@@ -89,12 +89,12 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
           </svg>
           <div className="mt-2 flex justify-between text-start text-white">
             <div>
-              <p className="font-display text-[22px] italic">Toronto</p>
-              <p className="text-[13px] text-white/70">YYZ{times ? ` · ${times.to}` : ""}</p>
+              <p className="font-display text-[24px]">Toronto</p>
+              <p className="text-[13px] text-white/80">YYZ{times ? ` · ${times.to}` : ""}</p>
             </div>
             <div className="text-end">
-              <p className="font-display text-[22px] italic">Goa</p>
-              <p className="text-[13px] text-white/70">GOX{times ? ` · ${times.goa}` : ""}</p>
+              <p className="font-display text-[24px]">Goa</p>
+              <p className="text-[13px] text-white/80">GOX{times ? ` · ${times.goa}` : ""}</p>
             </div>
           </div>
         </div>
@@ -107,13 +107,13 @@ export function SignatureScene({ wedding: w }: { wedding: ResolvedWedding }) {
 
         <div className="sky-reveal absolute inset-0 grid place-items-end overflow-hidden" aria-hidden={false}>
           <Image src="/photos/church-sky.webp" alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f3d]/85 via-[#0d1f3d]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b184e]/85 via-[#0b184e]/20 to-transparent" />
           <blockquote className="relative mx-auto w-full max-w-xl px-6 pb-[12svh] text-center text-white">
-            <p className="verse-line font-display text-[clamp(26px,6.5vw,40px)] italic leading-[1.25]">Love is patient and is kind.</p>
+            <p className="verse-line font-display text-[clamp(28px,7vw,44px)] leading-[1.08]">Love is patient and is kind.</p>
             <p className="verse-line mt-3 text-[18px] leading-relaxed text-white/90">
               It bears all things, believes all things, hopes all things, and endures all things.
             </p>
-            <p className="verse-line mt-3 text-[13px] tracking-[0.06em] text-white/70">1 Corinthians 13:4, 7 (World English Bible)</p>
+            <p className="verse-line mt-3 text-[13px] text-white/80">1 Corinthians 13:4, 7 (World English Bible)</p>
           </blockquote>
         </div>
       </div>

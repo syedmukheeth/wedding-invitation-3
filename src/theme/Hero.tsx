@@ -60,11 +60,11 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
 
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div className="text-center md:text-start">
-          <p data-hero="a" className="text-[15px] tracking-[0.04em] text-ink-3">
+          <p data-hero="a" className="text-[15px] text-ink-3">
             Together with their families
           </p>
-          <h1 data-hero="b" className="mt-4 pb-2 font-display text-[clamp(64px,17vw,136px)] italic leading-[1.02] text-ink">
-            {pick(w.couple.a.short)} <span className="text-gold">&amp;</span>
+          <h1 data-hero="b" className="foil mt-4 pb-2 text-[clamp(68px,19vw,150px)] leading-[0.88]">
+            {pick(w.couple.a.short)} <span className="text-ink">&amp;</span>
             <br />
             {pick(w.couple.b.short)}
           </h1>
