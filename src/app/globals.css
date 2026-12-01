@@ -4,20 +4,21 @@
 /*
  * Design 3, Coastal Editorial (Goa).
  * Mood: Goan azulejo tiles, the whitewashed Panjim church, Fontainhas house fronts, a modern poster.
- * Palette: cool lime wash white, deep cobalt ink, ONE accent (azulejo cobalt). No gradient text. No glows.
+ * Palette: lime wash white, deep cobalt ink, ONE accent (sindoor red). Azulejo cobalt stays on the tiles
+ * (gate and journey). No gradient text. No glows.
  * Type: Bricolage Grotesque (heavy, slightly condensed) for names and titles, Geist for reading.
  * Shapes: imagery uses the round topped church window; buttons and chips are pills; containers are 16px.
  */
 @theme inline {
-  --color-bg: #f2f4f6;
-  --color-bg-2: #e7ebf0;
-  --color-bg-3: #dce5f7;
+  --color-bg: #fbfcfd;
+  --color-bg-2: #eef1f6;
+  --color-bg-3: #e1e8f6;
   --color-ink: #13235e;
   --color-ink-2: #34427a;
   --color-ink-3: #4f5b86;
-  --color-gold: #2446c4;
-  --color-gold-2: #3657d4;
-  --color-gold-3: #1a3497;
+  --color-gold: #b5172b;
+  --color-gold-2: #c42638;
+  --color-gold-3: #8c1020;
   --font-display: var(--font-bricolage), "Arial Narrow", system-ui, sans-serif;
   --font-body: var(--font-geist), system-ui, sans-serif;
   --font-caps: var(--font-geist), system-ui, sans-serif;
@@ -26,11 +27,13 @@
 
 :root {
   color-scheme: light;
-  --accent-rgb: 36 70 196;
-  --bg-rgb: 242 244 246;
+  --accent-rgb: 181 23 43;
+  --bg-rgb: 251 252 253;
   --panel-rgb: 255 255 255;
   --shadow-rgb: 19 35 94;
-  --on-accent: #ffffff;
+  --on-accent: #fffdfb;
+  /* Azulejo cobalt: the tiles only. */
+  --cobalt: #2446c4;
   --display-style: normal;
   --display-weight: 760;
   --display-tracking: -0.035em;
@@ -41,6 +44,8 @@
   --frame-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 32 A50 32 0 0 1 100 32 L100 100 Z'/%3E%3C/svg%3E");
   --paper-img: url("/photos/paper.webp");
   --azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='17'/%3E%3Cpath d='M0 18A18 18 0 0 0 18 0M82 0A18 18 0 0 0 100 18M100 82A18 18 0 0 0 82 100M18 100A18 18 0 0 0 0 82'/%3E%3Cpath d='M50 33C55 26 55 19 50 13C45 19 45 26 50 33ZM67 50C74 55 81 55 87 50C81 45 74 45 67 50ZM50 67C45 74 45 81 50 87C55 81 55 74 50 67ZM33 50C26 45 19 45 13 50C19 55 26 55 33 50Z'/%3E%3Cpath d='M8 8C20 14 26 20 32 32M92 8C80 14 74 20 68 32M92 92C80 86 74 80 68 68M8 92C20 86 26 80 32 68'/%3E%3C/g%3E%3C/svg%3E");
+  /* The same tile painted cobalt on white glaze, for the gate. */
+  --azulejo-painted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%232446c4' stroke-opacity='.32' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='17'/%3E%3Cpath d='M0 18A18 18 0 0 0 18 0M82 0A18 18 0 0 0 100 18M100 82A18 18 0 0 0 82 100M18 100A18 18 0 0 0 0 82'/%3E%3Cpath d='M50 33C55 26 55 19 50 13C45 19 45 26 50 33ZM67 50C74 55 81 55 87 50C81 45 74 45 67 50ZM50 67C45 74 45 81 50 87C55 81 55 74 50 67ZM33 50C26 45 19 45 13 50C19 55 26 55 33 50Z'/%3E%3Cpath d='M8 8C20 14 26 20 32 32M92 8C80 14 74 20 68 32M92 92C80 86 74 80 68 68M8 92C20 86 26 80 32 68'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 @supports (background-image: image-set(url("/x.avif") type("image/avif"))) {
@@ -63,7 +68,7 @@ body {
   letter-spacing: var(--display-tracking);
 }
 
-/* The couple's names: the one hero moment. Solid cobalt, no gradient, no glow. */
+/* The couple's names: the one hero moment. Solid sindoor red, no gradient, no glow. */
 .foil {
   font-family: var(--font-display);
   font-style: var(--display-style);
@@ -76,17 +81,18 @@ body {
 /* Lime washed paper: the real paper texture, cooled toward the church walls. */
 .paper-bg {
   background:
-    linear-gradient(rgb(242 244 246 / 0.55), rgb(242 244 246 / 0.55)),
+    linear-gradient(rgb(251 252 253 / 0.55), rgb(251 252 253 / 0.55)),
     var(--paper-img) center / cover;
 }
 
 /* ---------- Gate: envelope on azulejo ---------- */
 
+/* White glazed azulejo painted in cobalt, like the tiles on Fontainhas house fronts. */
 .gate-bg {
   background:
-    radial-gradient(120% 80% at 50% 45%, transparent 40%, rgb(11 24 78 / 0.5) 100%),
-    var(--azulejo) 0 0 / 96px 96px,
-    var(--color-gold);
+    radial-gradient(120% 80% at 50% 45%, transparent 45%, rgb(36 70 196 / 0.16) 100%),
+    var(--azulejo-painted) 0 0 / 96px 96px,
+    #f7f9fd;
 }
 .paper,
 .paper-front,
@@ -169,7 +175,7 @@ body {
 .trip {
   background:
     var(--azulejo) 0 0 / 120px 120px,
-    var(--color-gold);
+    var(--cobalt);
 }
 .trip-copy {
   min-height: 4.5rem;

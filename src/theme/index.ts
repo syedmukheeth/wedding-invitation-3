@@ -18,5 +18,5 @@ export const overrides: ThemeOverrides = { Hero };
 export const theme = {
   name: "Coastal Editorial",
   /** White frangipani and azulejo blues. */
-  petalColors: ["#ffffff", "#ffffff", "#dce5f7", "#9fb3ec", "#2446c4", "#c9d6f4"],
+  petalColors: ["#ffffff", "#B5172B", "#ffffff", "#D9465A", "#F2C2C8", "#dce5f7"],
 } as const;
