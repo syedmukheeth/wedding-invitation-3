@@ -9,6 +9,9 @@ import { gsap, MOTION, useGSAP } from "@/engine/lib/gsap";
 import { useLang } from "@/engine/lib/i18n";
 
 /** The opened letter: editorial names, the church, and the ceremony time in the guest's own zone. */
+/** The invite sentence follows the guest's name after a comma, so it starts in lower case (scripts without case are unchanged). */
+const afterName = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const { t, pick, lang } = useLang();
@@ -69,7 +72,7 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
             {pick(w.couple.b.short)}
           </h1>
           <p data-hero="c" className="mx-auto mt-5 max-w-[34ch] text-[18px] leading-relaxed text-ink-2 md:mx-0">
-            <span className="text-ink">{guestLine}</span>, {t("heroInvite")}
+            <span className="text-ink">{guestLine}</span>, {afterName(t("heroInvite"))}
           </p>
           <p data-hero="c" className="mt-4 text-[16px] text-ink">
             {d.weekday}, {d.day} {d.month} {d.year} · {pick(w.city)}
