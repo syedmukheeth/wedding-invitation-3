@@ -223,3 +223,19 @@ body {
   background: #ffffff;
   box-shadow: 0 16px 40px rgb(var(--shadow-rgb) / 0.06);
 }
+
+/* ---------- Prelude: a night band ---------- */
+/* Night footage faded over the light page read as grey mud with low-contrast text, so the prelude
+   is a dark band of its own: the clip at full strength and light text. */
+.prelude > div {
+  background: #0b1638;
+}
+.prelude-shade {
+  background: radial-gradient(75% 60% at 50% 50%, rgb(11 22 56 / 0.25), rgb(11 22 56 / 0.88) 100%);
+}
+.prelude .prelude-line {
+  color: #f4f6fb;
+}
+.prelude .prelude-sub {
+  color: #c9d3ee;
+}
